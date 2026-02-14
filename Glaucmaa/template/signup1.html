@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up</title>
+    <link rel="stylesheet" href="{%static 'Default/Regs.css'%}" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="pho">
+        <img src="{%static 'Images/gi.gif'%}" alt="" />
+      </div>
+      <form action="" method="post" novalidate>
+          {%csrf_token%}
+        <h1>Register</h1>
+        {{ form.as_p }}
+        <input type="submit" class="sub" />
+      </form>
+    </div>
+    <script src="{%static 'Default/Rgs.js'%}"></script>
+  </body>
+</html>

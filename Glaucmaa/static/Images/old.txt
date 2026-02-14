@@ -1,0 +1,230 @@
+.About {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.About {
+  background-color: #ececec;
+}
+
+.About .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.About .container .all {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+  width: fit-content;
+  padding: 25px 20px;
+  margin-bottom: 70px;
+  text-align: center;
+  border-radius: 5px;
+  transition: 0.5s;
+}
+.About .container .doc img {
+  border: 10px solid #ececec;
+}
+.About .container img {
+  width: 200px;
+  height: 200px;
+  outline: 5px solid var(--Sec-color);
+  border-radius: 50%;
+}
+.About .container h1 {
+  font-size: 25px;
+  color: #1787e0;
+  font-weight: bold;
+  margin-top: 30px;
+  margin-bottom: 5px;
+}
+.About .container h4 {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--Sec-color);
+  margin-bottom: 20px;
+}
+.About .container .all p {
+  max-width: 350px;
+  line-height: 2.1;
+  text-align: center;
+  color: #606060;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.About .container .icons i {
+  font-size: 30px;
+  padding: 0px 15px;
+  color: #2c4755;
+  cursor: pointer;
+}
+.About .container .all::after {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 5px;
+  background-color: #1787e0;
+  transition: 0.5s ease-out;
+}
+.About .container .all:hover:after {
+  width: 100%;
+}
+.About .container .all:hover {
+  transform: translateY(-10px);
+}
+.About .container .all:hover .icons i.fa-facebook {
+  color: #1787e0;
+}
+.About .container .all:hover .icons i.fa-envelope {
+  color: #ea4335;
+}
+.About .container .Leader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+.About .container .Leader .fix {
+  padding: 30px 40px 40px 40px;
+}
+
+.About .container .Team {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.About .container .fix h1 {
+  margin-top: 15px;
+}
+.About .container .Team .fix {
+  padding: 40px 28px;
+  margin-bottom: 10px;
+}
+.About .container .fix img {
+  position: relative;
+  top: -10px;
+}
+.About .container .Team > div > img {
+  width: 150px;
+  height: 150px;
+}
+.About .container .Team > div {
+  width: 220px;
+  height: 350px;
+}
+.About .container .Team > div > h1 {
+  font-size: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+div class="container">
+        <div class="doc all">
+          <img src="Team-Image/4239.jpg" alt="" />
+          <h1>Prof. Abdel-Rahman Hedar</h1>
+          <h4>"Team Supervisor"</h4>
+          <p>
+            Our Supervisor Prof. Abdel-Rahman Hedar Vice Dean for Graduate
+            Studies and Research Faculty of Computers and Information, Assiut
+            University
+          </p>
+          <div class="icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+        </div>
+        <div class="Leader">
+          <div class="Rahma all fix">
+            <img src="Team-Image/Rahma2.jpg" alt="" />
+            <h1>Rahma Yasser</h1>
+            <h4>"Team Coordinator"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+          <div class="Mohand all fix">
+            <img src="Team-Image/Mohand2.jpg" alt="" />
+            <h1>Mohand Hatem</h1>
+            <h4>"Team Leader"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+        </div>
+        <div class="Team">
+          <div class="Gehad all fix">
+            <img src="Team-Image/Gehad4.jpg" alt="" />
+            <h1>Gehad Mohamed</h1>
+            <h4>"Team Member"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+          <div class="Karim all fix">
+            <img src="Team-Image/Karim.jpg" alt="" />
+            <h1>Karim Ayman</h1>
+            <h4>"Team Member"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+          <div class="Randa all fix">
+            <img src="Team-Image/RandaMain.jpg" alt="" />
+            <h1>Randa Sabry</h1>
+            <h4>"Team Member"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+          <div class="Misrah all fix">
+            <img src="Team-Image/Misrah.jpg" alt="" />
+            <h1>Mohamed Misrah</h1>
+            <h4>"Team Member"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+          <div class="Rania all fix">
+            <img src="Team-Image/Rania.jpg" alt="" />
+            <h1>Rania Sultan</h1>
+            <h4>"Team Member"</h4>
+            <div class="icons">
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </div>
+        </div>
+      </div>

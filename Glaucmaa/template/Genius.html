@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction</title>
+    <link rel="stylesheet" href="{%static 'pred/Soilders.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/all.mins.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/normalizes.css'%}" />
+    <link rel="stylesheet" href="{%static 'WOW-master/css/libs/animate.css'%}" />
+  </head>
+  <body>
+    <div class="fil fillnone"></div>
+    <div class="header">
+      <div class="container">
+        <div class="logo">
+          <a href="home"><img src="{%static 'Images/logo.png'%}" alt="EyeLogo" /></a>
+          <a href="home"><p>Glaucometers</p></a>
+        </div>
+        <div class="Services">
+          <ul>
+            <li><a href="home">Home</a></li>
+            <li><a href="prediction">Prediction</a></li>
+            <li><a href="history">History</a></li>
+            <li class="Logout">
+              <a href="{%url 'logout'%}">
+                <i class="fa-solid fa-user-xmark"></i>
+              </a>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="Head">
+      <h1 class="wow flipInX">Prediction Glaucoma Disease</h1>
+    </div>
+    <div class="main">
+      <form action="prediction" method="post" enctype="multipart/form-data">
+        {%csrf_token%}
+        <i class="fa-solid fa-user-doctor"></i>
+        <label for="PN" class="PN">Patient Name</label>
+        <input type="text" name="PN" id="PN"  placeholder="Patient"/>
+        <label for="PA"  class="PA">Patient Age</label>
+        <input type="number" name="PA" id="PA" max=99 placeholder="  1 : 99"  />
+        <div class="upload">
+          <i class="fa-regular fa-image"></i>
+          <label for="UI" class="UI">Upload Photo</label>
+        </div>
+        <div class="vali temp">
+          <p><i class="fa-regular fa-circle-check"></i> Image Loaded</p>
+        </div>
+        <input
+          type="file"
+          name="PI"
+          id="UI"
+          class="IUI"
+          accept="image/png, image/jpeg"
+          required
+        />
+        <div class="ResPrint">
+          <input type="submit" id="Rst" value="Run" />
+          <button class="SR" id="SR">Show Result</button>
+        </div>
+      </form>
+      <div class="PopUp Popnone" id="PopUp">
+        <button class="Esc" id="Esc">x</button>
+        <button class="prin">🖶 Print</button>
+        <i class="fa-regular fa-circle-check"></i>
+        {% if messages %}
+        {% for message in messages %}
+        <p class="PopText">{{message}}</p>
+        {% endfor %}
+        {% endif %}
+      </div>
+      <div class="image">
+        <img src="{%static 'Images/AI.gif'%}" alt="" />
+      </div>
+    </div>
+    <script src="{%static 'pred/Monster_pop.js'%}"></script>
+    <script src="{%static 'WOW-master/dist/wow.min.js'%}"></script>
+    <script>
+      new WOW().init();
+    </script>
+  </body>
+</html>

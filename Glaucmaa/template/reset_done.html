@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset Password</title>
+    <link rel="stylesheet" href="{%static 'Forget/reset_con.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/all.mins.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/normalizes.css'%}" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="container">
+        <div class="logo">
+          <a href="home"><img src="{%static 'Images/logo.png'%}" alt="EyeLogo" /></a>
+          <a href="home"><p>Glaucomarise</p></a>
+        </div>
+        <div class="Services">
+          <ul>
+            <li class="Sign">
+              <a href="registration"
+                ><i class="fa-solid fa-user-plus"></i
+              ></a>
+            </li>
+            <li class="login">
+              <a href="login"
+                ><i class="fa-solid fa-user"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+      <div class="key">
+        <div class="pho">
+          <img src="{%static 'Images/IOT.gif'%}" alt="" />
+        </div>
+      <form class="form" action="" method="post">
+        {%csrf_token%}
+        <p class="title">Change Password</p>
+            <div class="flex">
+              <p>An Email was sent Check your Email box</p>
+        </div>
+    </form>
+    </div>
+    <script src="{%static 'Default/Kings.js'%}"></script>
+  </body>
+</html>

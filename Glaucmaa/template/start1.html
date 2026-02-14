@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silent thief of sight</title>
+    <!--Css File-->
+     <link rel="stylesheet" href="{%static 'Default/justs.css'%}" />
+    <!--Normalize File-->
+    <link rel="stylesheet" href="{%static 'Default/normalize.css'%}" />
+    <!--FontAwosme File-->
+    <link rel="stylesheet" href="{%static 'Default/all.min.css'%}" />
+    <!--Wow js-->
+    <link rel="stylesheet" href="{%static 'WOW-master/css/libs/animate.css'%}" />
+  </head>
+  <body>
+    <!--Header-->
+    <div class="header">
+      <div class="container">
+        <div class="logo">
+          <a href="home"> <img src="{%static 'Images/logo.png'%}" alt="EyeLogo" /></a>
+          <a href="home"> <p>Glaucomarise</p></a>
+        </div>
+        <div class="Services">
+          {%if user.is_authenticated%}
+          <ul>
+            <li><a href="{%url 'home'%}">Home</a></li>
+            <li><a href="prediction">Prediction</a></li>
+            <li><a href="">History</a></li>
+            <li class="Logout">
+              <a href="{%url 'logout'%}"
+                ><i class="fa-solid fa-user-plus"></i
+              ></a>
+            </ul>
+        {%else%}
+            <ul>
+            <li class="Sign">
+              <a href="registration"
+                ><i class="fa-solid fa-user-plus"></i
+              ></a>
+            </li>
+            <li class="login">
+              <a href="login"
+                ><i class="fa-solid fa-user"></i>
+              </a>
+            </li>
+          </ul>
+          {%endif%}
+        </div>
+      </div>
+    </div>
+
+    <!--Cover-->
+    <div class="Cover">
+      <div class="wow fadeInDown title" data-wow-duration="1.5s">
+        <h1>
+          <span>Wellcome!</span> <br />
+          Glaucoma Detecting Website
+        </h1>
+        <p>"Be Safe From Silent thief of sight"</p>
+      </div>
+    </div>
+    <!--Start About-->
+    <div class="About">
+      <div class="MainHeader">
+        <h1>About Us</h1>
+      </div>
+      <div class="back-image">
+        <h1 class="wow fadeInDown" data-wow-duration="2s">
+          Our <span>Supervisor</span>
+        </h1>
+        <div class="container">
+          <div class="wow fadeInLeftBig Dr" data-wow-duration="1.5s">
+            <img src="{%static 'Team-Image/MainHeader2.jpg'%}" alt="" />
+            <h1>Prof. Abdel-Rahman Hedar</h1>
+            <h4>"Team Supervisor"</h4>
+            <p>
+              Prof. Abdel-Rahman Hedar Vice Dean for Graduate Studies and
+              Research Faculty of Computers and Information,<br />
+              Assiut University
+            </p>
+            <div class="icons">
+              <a href="https://www.facebook.com/a.hedar72" target="_blank"
+                ><i class="fa-brands fa-facebook"></i
+              ></a>
+              <a
+                href="a.hedar@fci.au.edu.eg"
+                target="_blank"
+                ><i class="fa-solid fa-envelope"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/abdel-rahman-hedar-35528538/"
+                target="_blank"
+                ><i class="fa-brands fa-linkedin"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--Team Info-->
+    <div class="Team">
+      <div class="MainHeader">
+        <h1>Team Member</h1>
+      </div>
+      <div class="bk">
+        <div class="wow fadeInRight container" data-wow-duration="1.5s">
+          <div class="Leader">
+            <div class="rahma">
+              <img src="{%static 'Team-Image/Rahma2.jpg'%}" alt="" />
+              <h1>Rahma Yasser</h1>
+              <h4>"Team Coordinator"</h4>
+              <div class="icons">
+                <a
+                  href="https://www.facebook.com/rahma.yasser.92?mibextid=ZbWKwL"
+                  target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="rahmayasserm@gmail.com" target="_blank"
+                  ><i class="fa-solid fa-envelope"></i
+                ></a>
+                <a
+                  href="https://www.linkedin.com/in/rahma-yasser-12bb05210"
+                  target="_blank"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </div>
+            <div class="mohand">
+              <img src="{%static 'Team-Image/Mohand2.jpg'%}" alt="" />
+              <h1>Mohand Hatem</h1>
+              <h4>"Team Leader"</h4>
+              <div class="icons">
+                <a
+                  href="https://www.facebook.com/mohaned.hatem.39/"
+                  target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="mohanedhatem44@gmail.com" target="_blank"
+                  ><i class="fa-solid fa-envelope"></i
+                ></a>
+                <a
+                  href="https://www.linkedin.com/in/mohand-hatem-73995a262/"
+                  target="_blank"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="Member Leader">
+            <div class="Gehad">
+              <img src="{%static 'Team-Image/Gehad4.jpg'%}" alt="" />
+              <h1>Gehad Mohamed</h1>
+              <h4>Team Member</h4>
+              <div class="icons">
+                <a
+                  href="https://www.facebook.com/profile.php?id=100009164766400"
+                  target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+
+                <i class="fa-solid fa-envelope"></i>
+                <a
+                  href="https://www.linkedin.com/in/gehad-mohammed-3059491b2"
+                  target="_blank"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </div>
+            <div class="Karim">
+              <img src="{%static 'Team-Image/Karim.jpg'%}" alt="" />
+              <h1>Karim Ayman</h1>
+              <h4>Team Member</h4>
+              <div class="icons">
+                <a href="https://www.facebook.com/alkar33m" target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-brands fa-linkedin"></i>
+              </div>
+            </div>
+            <div class="Randa">
+              <img src="{%static 'Team-Image/RandaMain.jpg'%}" alt="" />
+              <h1>Randa Sabry</h1>
+              <h4>Team Member</h4>
+              <div class="icons">
+                <a
+                  href="https://www.facebook.com/randasabry2002"
+                  target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="randasabry2002@gmail.com" target="_blank"
+                  ><i class="fa-solid fa-envelope"></i
+                ></a>
+                <a
+                  href="https://www.linkedin.com/in/randa-sabry-432a9121a/"
+                  target="_blank"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </div>
+            <div class="Misrah">
+              <img src="{%static 'Team-Image/Misrah.jpg'%}" alt="" />
+              <h1>Mohamed Misrah</h1>
+              <h4>Team Member</h4>
+              <div class="icons">
+                <a
+                  href="https://www.facebook.com/mohamed.misara.3"
+                  target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-brands fa-linkedin"></i>
+              </div>
+            </div>
+            <div class="Rania Sultan">
+              <img src="{%static 'Team-Image/Rania.jpg'%}" alt="" />
+              <h1>Rania Sultan</h1>
+              <h4>Team Member</h4>
+              <div class="icons">
+                <a
+                  href="https://www.facebook.com/profile.php?id=100042290439382&mibextid=ZbWKwL"
+                  target="_blank"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <i class="fa-solid fa-envelope"></i>
+                <a
+                  href="https://www.linkedin.com/mwlite/in/rania-sultan-646b9219b"
+                  target="_blank"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--Abstract-->
+    <div class="abstract">
+      <div class="MainHeader">
+        <h1>Abstract</h1>
+      </div>
+      <div class="container">
+        <div class="wow fadeInLeft lab" data-wow-duration="2s">
+          <h1>Glaucoma <i class="fa-sharp fa-solid fa-eye"></i></h1>
+          <p>
+            Glaucoma is an eye disease initiated due to excessive intraocular
+            pressure inside it and caused complete sightlessness at its
+            progressed stage. Whereas timely glaucoma screening-based treatment
+            can save the patient from complete vision loss. Accurate screening
+            procedures are dependent on the availability of human experts who
+            performs the manual analysis of retinal samples to identify the
+            glaucomatous-affected regions. However, due to complex glaucoma
+            screening procedures and shortage of human resources, we often face
+            delays which can increase the vision loss ratio around the globe. To
+            cope with the challenges of manual systems, there is an urgent
+            demand for designing an effective automated framework that can
+            accurately identify the Optic Disc (OD) and Optic Cup (OC) lesions
+            at the earliest stage. Efficient and effective identification and
+            classification of glaucomatous regions is a complicated job due to
+            the wide variations in the mass, shade, orientation, and shapes of
+            lesions
+          </p>
+        </div>
+        <div class="wow fadeInRight ig" data-wow-duration="2s">
+          <img src="{%static 'Images/Ophthalmology medical care concept.jpeg'%}" alt="" />
+        </div>
+      </div>
+    </div>
+    <script src="{%static 'Default/main.js'%}"></script>
+    <script src="{%static 'WOW-master/dist/wow.min.js'%}"></script>
+    <script>
+      new WOW().init();
+    </script>
+  </body>
+</html>

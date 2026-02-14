@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Main Tempalet Css File -->
+    <link rel="stylesheet" href="{%static 'Css/his.css'%}">
+    <!-- Render All Elements Normaly -->
+    <link rel="stylesheet" href="{%static 'Css/normalize.css'%}">
+    <!-- Font Awesome Library -->
+    <link rel="stylesheet" href="{%static 'Css/all.min.css'%}">
+    <!-- Google Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,700;1,100;1,500&display=swap"
+        rel="stylesheet">
+    <title>History</title>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+          <div class="logo">
+            <img src="{%static 'Images/logo.png'%}" alt="EyeLogo" />
+            <p>Glaucometers</p>
+          </div>
+          <div class="Services">
+            <ul>
+              <li><a href="{%url 'home'%}">Home</a></li>
+            <li><a href="{%url 'prediction'%}">Prediction</a></li>
+            <li><a href="{%url 'history'%}">History</a></li>
+            <li class="Logout">
+              <a href="{%url 'logout'%}">
+                <i class="fa-solid fa-user-xmark"></i>
+              </a>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" name="id" value="{{user.id}}">
+      {% if messages %}
+        {% for message in messages %}
+        <div class="alert">
+          {{message}}
+        </div>
+        {% endfor %}
+        {% endif %}
+        <div class="container-input">
+          <svg fill="#000000" width="20px" height="20px" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg">
+            <path d="M790.588 1468.235c-373.722 0-677.647-303.924-677.647-677.647 0-373.722 303.925-677.647 677.647-677.647 373.723 0 677.647 303.925 677.647 677.647 0 373.723-303.924 677.647-677.647 677.647Zm596.781-160.715c120.396-138.692 193.807-319.285 193.807-516.932C1581.176 354.748 1226.428 0 790.588 0S0 354.748 0 790.588s354.748 790.588 790.588 790.588c197.647 0 378.24-73.411 516.932-193.807l516.028 516.142 79.963-79.963-516.142-516.028Z" fill-rule="evenodd"></path>
+        </svg>
+        </div>
+       {%block content%}
+    <table>
+        <thead>
+            <tr>
+                <td>#</td>
+                <td>Name</td>
+                <td>Age</td>
+                <td>Date</td>
+                <td>Accuracy</td>
+                <td>Result</td>
+                <td>Entered Value(Input)</td>
+                <td>Action</td>
+            </tr>
+        </thead>
+      {%for name in patients%}
+      {%if name.Doctor_id == user.id%}
+        <tbody aria-live="polite">
+            <tr>
+                <td class="id"></td>
+                <td>{{name.name}}</td>
+                <td>{{name.age}}</td>
+                <td>{{name.dateandtime}}</td>
+                <td>{{name.accurecy|floatformat:2}}%</td>
+                <td>{{name.result}}</td>
+                <td><img src={{name.image.url}}  alt="#"></td>
+                <td><div class="eye"><a href="{%url 'view' name.id%}"><i class="fa-solid fa-eye"></i></a></div> <div class="trash"><a href="{%url 'delete' name.id%}"><i class="fa-solid fa-trash-can"></a></i></div></td>
+            </tr>  
+            {%endif%}
+            {%endfor%}
+        </tbody>
+    </table>
+    
+    
+    <nav class="pagination-container">
+      {% if patients.has_other_pages %}
+      
+      {% if patients.has_previous %}
+      <a href="?page=1"><button class="pagination-button" id="first-button" aria-label="First page" title="First page">&Lt;</button></a>
+      <a href="?page={{patients.previous_page_number}}">
+      <button class="pagination-button" id="prev-button" aria-label="Previous page" title="Previous page">&lt;</button>
+      </a>
+      {%endif%}
+       
+      {% if patients.number|add:'-2' > 1 %}
+      <a href="?page={{patients.number|add:'-2'}}"><button class="pagination-button" id="prev-button">&hellip;</button></a>
+      {%endif%}
+
+
+      {% for i in patients.paginator.page_range %}
+      {%if patients.number == i%}
+      <button class="pagination-button" id="prev-button" aria-label="page" title="page{{i}}">{{i}}</button>
+      {% elif i > patients.number|add:'-2' and i < patients.number|add:'2' %}
+      <button class="pagination-button" id="prev-button" aria-label=" page" title="page{{i}}"><a href="?page={{i}}">{{i}}</a></button>
+      {% endif %}
+      {% endfor %} 
+
+      {% if patients.paginator.num_pages > patients.number|add:'2' %}
+      <a href="?page={{patient.number|add:'-2'}}"><button class="pagination-button">&hellip;</button></a>
+      
+      <a href="?page={{patients.paginator.num_pages}}"><button class="pagination-button">{{patients.paginator.num_pages}}</button></a>
+      {%endif%}
+    
+      {% if patients.has_next %}
+      <a href="?page={{patients.next_page_number}}">
+      <button class="pagination-button" id="next-button" aria-label="Next page" title="Next page">&gt;</button>
+      </a>
+      <a href="?page={{patients.paginator.num_pages}}"><button class="pagination-button" id="last-button" aria-label="Last page" title="Last page">&Gt;</button></a>
+      {%endif%}
+    {%endif%}
+    </nav>
+    {%endblock%}
+    <script src="{%static 'Css/hist.js'%}"></script>
+</body>
+</html>

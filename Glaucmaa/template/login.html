@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in</title>
+    <link rel="stylesheet" href="{%static 'Login-Register/Boss.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/all.mins.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/normalizes.css'%}" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="container">
+        <div class="logo">
+          <a href="home"><img src="{%static 'Images/logo.png'%}" alt="EyeLogo" /></a>
+          <a href="home"><p>Glaucometers</p></a>
+        </div>
+        <div class="Services">
+          <ul>
+            <li class="Sign">
+              <a href="registration"
+                ><i class="fa-solid fa-user-plus"></i
+              ></a>
+            </li>
+            <li class="login">
+              <a href="login"
+                ><i class="fa-solid fa-user"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="key">
+      <div class="pho">
+        <img src="{%static 'Images/output-onlinegiftools.gif'%}" alt="" />
+      </div>
+
+      <form class="form" action="" method="post">
+        {%csrf_token%}
+        <p class="title">Login </p>
+        <p class="message">Login now and get full access to our app. </p>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alerts">{{message}}</div>
+        {% endfor %}
+        {% endif %}
+            <div class="flex">
+            <label>
+                <input required="" placeholder="" type="text" class="input" name="username" id="username">
+                <span>Username</span>
+            </label>
+        </div>
+        <label>
+            <input required="" placeholder="" type="password" class="input"name="password">
+            <span>Password</span>
+        </label>
+        <button class="submit">Submit</button>
+        <p class="signin">Don't have an acount? <a href="registration">Signup</a> </p>
+        <p class="signin">Trouble signing in?<br>Resetting your password is easy. <a href="password_reset">Reset_Password</a> </p>
+    </form>
+    </div>
+    <script src="{%static 'Default/Kings.js'%}"></script>
+  </body>
+</html>

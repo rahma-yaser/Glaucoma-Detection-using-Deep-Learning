@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --main-color: #1787e0;
+  --Sec-color: #2c4755;
+}
+
+ul li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  text-transform: none;
+  color: white;
+}
+
+body {
+  background-color: #efefef;
+  font-family: 'Work Sans', sans-serif;
+  background-image: url(../Images/human-eye-watching-futuristic-security-system-data-generated-by-ai.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    width: 1000px;
+  }
+}
+
+@media (min-width: 1250px) {
+  .container {
+    width: 1250px;
+  }
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+table {
+  width: 92%;
+  max-height: 500px;
+  text-align: center;
+  margin: 60px auto;
+  background-color: #ffffff38;
+  border-radius: 0.8rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0.4rem 0.8rem #0005;
+  counter-reset: idcont page 0 topic;
+  overflow-y: scroll;
+  position: relative;
+}
+
+
+.id::before {
+  counter-increment: idcont;
+  content: counter(idcont)
+}
+
+thead tr td {
+  padding: 10px;
+  background-color: #033a619d;
+  font-size: 19px;
+  color: white;
+  font-style: italic;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  border-radius: 5px;
+}
+
+tbody tr td {
+  font-size: 18px;
+  color: white;
+  padding: 12px;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #ffffff14;
+  opacity: 0.85;
+}
+
+
+.id {
+  counter-increment: auto;
+}
+
+
+
+table img {
+  width: 80px;
+  height: 60px;
+  border-radius: 5px;
+}
+
+div.eye {
+  display: inline-block;
+  padding: 10px 15px;
+  margin-bottom: 7px;
+  border-radius: 20%;
+  background-color: #033a61c2;
+}
+
+div.trash {
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 20%;
+  background-color: rgb(249, 30, 59);
+}
+
+div.trash i {
+  color: white;
+}
+
+.header {
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+  background-image: linear-gradient(to right,
+      #062134 30%,
+      #00345a 60%,
+      #033a61 100%);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+}
+
+.header .container .logo img {
+  width: 60px;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  top: -2px;
+}
+
+.header .container .logo {
+  display: flex;
+  align-items: center;
+}
+
+.header .container .logo p {
+  font-weight: bold;
+  font-size: 17px;
+  margin-top: 5px;
+  margin-left: 10px;
+  color: white;
+  font-style: italic;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+.header .container .Services ul {
+  display: flex;
+}
+
+.header .container .Services ul li {
+  margin-left: 20px;
+  padding: 15px 15px;
+  font-size: 17px;
+  transition: 0.4s;
+  cursor: pointer;
+  position: relative;
+  color: white;
+  font-weight: bold;
+}
+
+.header .container .Services ul .login::after {
+  content: "Log-in";
+  position: absolute;
+  left: 1px;
+  top: 32px;
+  font-size: 15px;
+  width: max-content;
+  transition: 0.3s;
+  display: none;
+  text-align: center;
+}
+
+.header .container .Services ul .login:hover::after {
+  top: 16px;
+  display: block;
+  color: var(--main-color);
+  background-color: #00345a;
+  z-index: -1;
+}
+
+.header .container .Services ul .login:hover i {
+  opacity: 0.01;
+  z-index: 1000;
+}
+
+.header .container .Services ul .Sign::after {
+  content: "Sign-up";
+  position: absolute;
+  left: -2px;
+  top: 32px;
+  font-size: 15px;
+  width: max-content;
+  transition: 0.3s;
+  display: none;
+  text-align: center;
+}
+
+.header .container .Services ul .Sign:hover::after {
+  top: 16px;
+  display: block;
+  color: var(--main-color);
+  background-color: #00345a;
+  z-index: -1;
+}
+
+.header .container .Services ul .Sign:hover i {
+  opacity: 0.01;
+  z-index: 1000;
+}
+
+.header .container .Services ul li::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 5px;
+  width: 0%;
+  background-color: #1787e0;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.header .container .Services ul li:hover a {
+  color: var(--main-color);
+}
+
+.header .container .Services ul li:hover {
+  transform: scale(1.05);
+  font-weight: bold;
+}
+
+.header .container .Services ul li:hover::before {
+  width: 100%;
+}
+
+.container-input {
+  position: relative;
+  left: 4%;
+  top: 50px;
+  width: fit-content;
+  backdrop-filter: blur(10px);
+}
+
+.input {
+  width: 150px;
+  padding: 10px 0px 10px 40px;
+  border-radius: 9999px;
+  border: solid 1px white;
+  transition: all .2s ease-in-out;
+  outline: none;
+  opacity: 0.8;
+}
+
+.container-input svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translate(0, -50%);
+}
+
+.input:focus {
+  opacity: 1;
+  width: 250px;
+}
+
+.pagination-container {
+  width: calc(100% - 2rem);
+  display: flex;
+  align-items: center;
+  position: relative;
+  bottom: 20px;
+  padding: 1rem 0;
+  justify-content: center;
+
+}
+
+.pagination-number,
+.pagination-button {
+  font-size: 1.1rem;
+  backdrop-filter: blur(7px);
+  box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+  background-color: #ffffff71;
+  border: none;
+  margin: 0.25rem 0.25rem;
+  cursor: pointer;
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: .2rem;
+  font-size: 18px;
+  color: white;
+}
+
+.pagination-number:hover,
+.pagination-button:not(.disabled):hover {
+  background: #ffffffcc;
+  color: black;
+}
+
+.pagination-number.active {
+  color: #fff;
+  background: #033a61c2;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.alert {
+  margin: 0px auto;
+  background-color:  #f8d7da;
+  color:  #721c24;
+  border: 2px solid  #f5c6cb;
+  text-align: center;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.lol {
+  margin: 50px auto;
+  color: white;
+  background-image: linear-gradient(35deg, var(--Sec-color) 40%, #21204d 100%);
+  padding: 10px 15px;
+}

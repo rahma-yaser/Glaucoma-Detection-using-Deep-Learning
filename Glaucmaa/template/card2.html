@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Main Tempalet Css File -->
+    <link rel="stylesheet" href="{%static 'rec_css/card2.css'%}">
+    <!-- Render All Elements Normaly -->
+    <link rel="stylesheet" href="{%static 'rec_css/normalize.css'%}">
+    <!-- Font Awesome Library -->
+    <link rel="stylesheet" href="{%static 'rec_css/all.min.css'%}">
+    <!-- Google Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,700;1,100;1,500&display=swap"
+        rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+          <div class="logo">
+            <a href="{%url 'home'%}"><img src="{%static 'Images/logo.png'%}" alt="EyeLogo" /></a>
+            <a href="{%url 'home'%}"><p>Glaucometers</p></a>
+          </div>
+          <div class="Services">
+            <ul>
+              <li><a href="{%url 'home'%}">Home</a></li>
+              <li><a href="{%url 'prediction'%}">Prediction</a></li>
+              <li><a href="{%url 'history'%}">History</a></li>
+              <li class="Logout">
+                <a href="{%url 'logout'%}">
+                  <i class="fa-solid fa-user-xmark"></i>
+                </a>
+            </ul>
+          </div>
+        </div>
+    </div>
+    {%for p in patient%}
+    <div class="card">
+        <div class="img"><img src="{{p.image.url}}" alt=""></div>
+        <div class="text">
+            <p>Name : {{p.name}} </p>
+            <p>Age : {{p.age}} </p>
+            <p>Date : {{p.dateandtime}} </p>
+            <p>Result : {{p.result}} </p>
+            <div class="aux"><p>Axu : {{p.accurecy|floatformat:2}} %</p></div>
+            {%endfor%}
+        </div>
+    </div>
+</body>
+</html>

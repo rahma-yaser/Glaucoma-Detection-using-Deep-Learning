@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up</title>
+    <link rel="stylesheet" href="{%static 'Login-Register/Reg.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/all.mins.css'%}" />
+    <link rel="stylesheet" href="{%static 'Default/normalizes.css'%}" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="{%static 'Images/logo.png'%}" alt="EyeLogo" />
+          <p>Glaucometers</p>
+        </div>
+        <div class="Services">
+          <ul>
+            <li class="Sign">
+              <a href="registration"
+                ><i class="fa-solid fa-user-plus"></i
+              ></a>
+            </li>
+            <li class="login">
+              <a href="login"
+                ><i class="fa-solid fa-user"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="key">
+      <div class="pho">
+        <img src="{%static 'Images/Isometric Illustration Animation.gif'%}" alt="" />
+      </div>
+      <form class="form" action="" method="post">
+        {%csrf_token%}
+        <p class="title">Register </p>
+        <p class="message">Signup now and get full access to our app. </p>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert">{{message}}</div>
+        {% endfor %}
+        {% endif %}
+            <div class="flex">
+            <label>
+                <input required="" placeholder="" type="text" class="input" name="username" id="username">
+                <span>Username</span>
+                <div class="err">
+                  {{msg}}
+                 </div>
+            </label>
+    
+        </div>
+    
+        <label>
+            <input required="" placeholder="" type="email" class="input"name="email">
+            <span>Email</span>
+        </label> 
+    
+        <label>
+            <input required="" placeholder="" type="password" class="input" name="password1">
+            <span>Password</span>
+        </label>
+        <label>
+            <input required="" placeholder="" type="password" class="input" name="password2">
+            <span>Confirm password</span>
+        </label>
+        <button class="submit">Submit</button>
+        <p class="signin">Already have an acount ? <a href="login">Signin</a> </p>
+    </form>
+    </div>
+    <script src="{%static 'Default/Regs.js'%}"></script>
+  </body>
+</html>

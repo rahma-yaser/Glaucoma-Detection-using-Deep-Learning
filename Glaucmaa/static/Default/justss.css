@@ -1,0 +1,576 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Work Sans", sans-serif;
+}
+a {
+  text-decoration: none;
+  text-transform: none;
+  color: white;
+}
+:root {
+  --main-color: #1787e0;
+  --Sec-color: #2c4755;
+}
+ul li {
+  list-style: none;
+}
+h1,
+h4 {
+  padding: 0;
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+@media (min-width: 992px) {
+  .container {
+    width: 1000px;
+  }
+}
+@media (min-width: 1250px) {
+  .container {
+    width: 1250px;
+  }
+}
+.container {
+  margin-left: auto;
+  margin-right: auto;
+}
+.header {
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+  background-image: linear-gradient(
+    to right,
+    #062134 30%,
+    #00345a 60%,
+    #033a61 100%
+  );
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+}
+
+.header .container .logo img {
+  width: 60px;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  top: -2px;
+}
+.header .container .logo {
+  display: flex;
+  align-items: center;
+}
+.header .container .logo p {
+  font-weight: bold;
+  font-size: 17px;
+  margin-top: 5px;
+  margin-left: 10px;
+  color: white;
+  font-style: italic;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+.header .container .Services ul {
+  display: flex;
+}
+.header .container .Services ul li {
+  margin-left: 20px;
+  padding: 15px 15px;
+  font-size: 17px;
+  transition: 0.4s;
+  cursor: pointer;
+  position: relative;
+  color: white;
+  font-weight: bold;
+}
+.header .container .Services ul .login::after {
+  content: "Log-in";
+  position: absolute;
+  left: 1px;
+  top: 32px;
+  font-size: 15px;
+  width: max-content;
+  transition: 0.3s;
+  display: none;
+  text-align: center;
+}
+.header .container .Services ul .Logout::after {
+  content: "Log-Out";
+  position: absolute;
+  left: 1px;
+  top: 32px;
+  font-size: 15px;
+  width: max-content;
+  transition: 0.3s;
+  display: none;
+  text-align: center;
+}
+.header .container .Services ul .Logout:hover::after {
+  top: 16px;
+  display: block;
+  color: var(--main-color);
+  background-color: #00345a;
+  z-index: -1;
+}
+.header .container .Services ul .Logout:hover i {
+opacity: 0.01;
+z-index: 1000;
+}
+.header .container .Services ul .login:hover::after {
+  top: 16px;
+  display: block;
+  color: var(--main-color);
+  background-color: #00345a;
+  z-index: -1;
+}
+.header .container .Services ul .login:hover i {
+  opacity: 0.01;
+  z-index: 1000;
+}
+.header .container .Services ul .Sign::after {
+  content: "Sign-up";
+  position: absolute;
+  left: -2px;
+  top: 32px;
+  font-size: 15px;
+  width: max-content;
+  transition: 0.3s;
+  display: none;
+  text-align: center;
+}
+.header .container .Services ul .Sign:hover::after {
+  top: 16px;
+  display: block;
+  color: var(--main-color);
+  background-color: #00345a;
+  z-index: -1;
+}
+.header .container .Services ul .Sign:hover i {
+  opacity: 0.01;
+  z-index: 1000;
+}
+.header .container .Services ul li::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 5px;
+  width: 0%;
+  background-color: #1787e0;
+  overflow: hidden;
+  transition: 0.4s;
+}
+.header .container .Services ul li:hover a {
+  color: var(--main-color);
+}
+.header .container .Services ul li:hover {
+  transform: scale(1.05);
+  font-weight: bold;
+}
+.header .container .Services ul li:hover::before {
+  width: 100%;
+}
+.Cover {
+  background-image: url(../Images/Cover.png);
+  background-size: cover;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: calc(100vh - 50px);
+  position: relative;
+}
+.Cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(0 0 0 / 40%);
+}
+.Cover .title {
+  max-width: 440px;
+  padding: 20px 15px;
+  z-index: 1;
+  margin-top: 150px;
+  margin-left: 25px;
+}
+.Cover .title h1 {
+  padding: 0;
+  margin: 0;
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #1787e0;
+}
+.Cover .title h1 span {
+  font-size: 40px;
+  color: white;
+  font-style: italic;
+  line-height: 1.8;
+}
+.Cover .title p {
+  color: white;
+  font-size: 18px;
+}
+/* Main Header */
+.MainHeader {
+  width: fit-content;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 50px;
+  margin-top: 50px;
+}
+
+.MainHeader h1 {
+  font-size: 40px;
+  font-weight: bold;
+  color: #2c4755;
+  position: relative;
+  padding: 10px 15px;
+  border-bottom: 1px solid #2c4755;
+}
+.MainHeader::before {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 1px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--Sec-color);
+  background-color: white;
+  z-index: 200;
+  border-radius: 50%;
+  animation-duration: 2s;
+  animation-name: move;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: linear;
+}
+@keyframes move {
+  0% {
+    bottom: -9px;
+    left: 1px;
+  }
+  100% {
+    bottom: -9px;
+    left: 93%;
+  }
+}
+/* Main Header */
+.About {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.About .back-image {
+  background-image: url(../Images/Footer.jpg);
+  position: relative;
+  background-size: cover;
+  height: 620px;
+  z-index: 0;
+}
+.About .back-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(0 0 0 / 50%);
+  background-image: linear-gradient(
+    109.6deg,
+    rgba(2, 11, 54, 0.582) 12.2%,
+    rgba(82, 89, 153, 0.562) 40.1%,
+    rgba(3, 8, 53, 0.5) 100%
+  );
+  z-index: -1;
+}
+.About .back-image h1 {
+  color: white;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+  top: 10px;
+  letter-spacing: 1.5px;
+}
+.About .back-image h1 span {
+  color: #03a9f4;
+}
+.About .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.About .container .Dr {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+  text-align: center;
+  padding: 15px;
+  border-radius: 3px;
+  outline: 5px solid #aaa;
+  transition: 0.5s;
+  z-index: 1;
+  position: relative;
+  top: 50px;
+}
+
+.About .container .Dr h1 {
+  color: #1787e0;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 5px;
+}
+.About .container .Dr h4 {
+  color: black;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.About .container .Dr p {
+  max-width: 350px;
+  line-height: 2.1;
+  text-align: center;
+  color: #606060;
+  padding: 15px 20px;
+}
+.About .container .Dr img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 10px solid #ececec;
+  outline: 5px solid var(--Sec-color);
+}
+.About .container .Dr .icons i {
+  font-size: 30px;
+  padding: 0px 15px;
+  color: var(--Sec-color);
+  cursor: pointer;
+}
+.About .container .Dr:hover {
+  outline: none;
+  box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
+  transform: scale(1.04);
+  cursor: pointer;
+}
+.About .container .Dr:hover .icons i.fa-envelope {
+  color: #ea4335;
+}
+
+.About .container .Dr:hover .icons i.fa-facebook {
+  color: #1787e0;
+}
+.Team {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.Team .bk {
+  background-image: url(../Images/alexandr-podvalny-n_Jb_d8O43Q-unsplash.jpg);
+  background-size: cover;
+  position: relative;
+  transition: 0.5s;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+.Team .container .Leader img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  outline: 3px solid var(--Sec-color);
+  margin-top: -10px;
+}
+.Team .container .Member img {
+  width: 120px;
+  height: 120px;
+}
+
+.Team .container .Leader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  z-index: 10;
+}
+.Team .container .Leader > div {
+  box-shadow: rgba(6, 24, 44, 0.4) 0px 0px 0px 2px,
+    rgba(6, 24, 44, 0.65) 0px 4px 6px -1px,
+    rgba(255, 255, 255, 0.08) 0px 1px 0px inset;
+  background-color: white;
+  position: relative;
+  width: fit-content;
+  margin: 30px 0px;
+  padding: 35px;
+  padding-bottom: 0px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+  z-index: 10;
+}
+.Team .container .Leader > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 5px;
+  background-color: var(--main-color);
+  transition: 0.5s;
+}
+.Team .container .Leader > div:hover::before {
+  width: 99%;
+}
+.Team .container .Leader > div:hover {
+  transform: scale(1.03);
+}
+.Team .container .Leader > div:hover .icons i.fa-envelope {
+  color: #ea4335;
+}
+.Team .container .Leader > div:hover .icons i.fa-facebook {
+  color: #1787e0;
+}
+.Team .container .Leader > div h1 {
+  color: var(--main-color);
+  font-size: 20px;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+.Team .container .Leader > div h4 {
+  font-size: 13px;
+  margin: 0;
+}
+.Team .container .Leader > div .icons i {
+  font-size: 25px;
+  margin: 10px 10px;
+  padding: 10px 0px;
+  color: var(--Sec-color);
+  cursor: pointer;
+}
+.Team .container {
+  box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
+    rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+  background-color: rgba(170, 170, 170, 0.28);
+}
+.Team .container .Member {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.Team .container .Member > div {
+  width: 190px;
+  padding: 30px 15px 0px 15px;
+}
+.Team .container .Member > div h1 {
+  font-size: 18px;
+}
+
+.abstract {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.abstract .container {
+  background-image: linear-gradient(
+    to right,
+    #2c4755 50%,
+    white 50%,
+    white 100%
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border: 3px solid #aaa;
+  box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
+    rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+}
+.abstract .container .lab {
+  flex: 50%;
+}
+.abstract .container .ig {
+  flex: 50%;
+}
+.abstract .container .lab h1 {
+  padding: 10px 0;
+  color: #03a9f4;
+  font-size: 33px;
+}
+.abstract .container .lab h1 i {
+  font-size: 27px;
+}
+.abstract .container .lab p {
+  color: #ececec;
+  line-height: 1.8;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 15px;
+  font-style: italic;
+  width: 550px;
+}
+.abstract .container .ig img {
+  width: 100%;
+}
+
+.footer {
+  margin-top: 100px;
+  width: 100%;
+  height: 150px;
+  background-image: url(../Images/edmundas-stundzius-ut-3EcDR7Nk-unsplash.jpg);
+  background-size: cover;
+  background-clip: 5;
+  position: relative;
+  z-index: -100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.footer::after {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgb(0 0 0 / 70%);
+  z-index: -20;
+}
+
+.footer > p {
+  z-index: 1;
+  margin-top: 5px;
+}
+
+.footer p {
+  font-size: 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  width: fit-content;
+}
+.footer span {
+  color: #4bc6ff;
+}

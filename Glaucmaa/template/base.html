@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Main Tempalet Css File -->
+    <link rel="stylesheet" href="{%static 'Css/hist.css'%}">
+    <!-- Render All Elements Normaly -->
+    <link rel="stylesheet" href="{%static 'Css/normalize.css'%}">
+    <!-- Font Awesome Library -->
+    <link rel="stylesheet" href="{%static 'Css/all.min.css'%}">
+    <!-- Google Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,700;1,100;1,500&display=swap"
+        rel="stylesheet">
+    <title>Patient View</title>
+  <body>
+    <div class="fil fillnone"></div>
+    <div class="header">
+      <div class="container">
+        <div class="logo">
+          <a href="home"><img src="{%static 'Images/logo.png'%}" alt="EyeLogo" /></a>
+          <a href="{%url 'home'%}"><p>Glaucometers</p></a>
+        </div>
+        <div class="Services">
+          <ul>
+            <li><a href="{%url 'home'%}">Home</a></li>
+            <li><a href="{%url 'prediction'%}">Prediction</a></li>
+            <li><a href="{%url 'history'%}">History</a></li>
+            <li class="Logout">
+              <a href="{%url 'logout'%}">
+                <i class="fa-solid fa-user-xmark"></i>
+              </a>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <table >
+      <thead>
+          <tr>
+              <td>Name</td>
+              <td>Age</td>
+              <td>Date</td>
+              <td>Accuracy</td>
+              <td>Result</td>
+              <td>Entered Value(Input)</td>
+          </tr>
+      </thead>
+      <tbody>
+        {%for p in patient%}
+          <tr>
+              <td>{{p.name}}</td>
+              <td>{{p.age}}</td>
+              <td>{{p.dateandtime}}</td>
+              <td>{{p.accurecy|floatformat:2}}%</td>
+              <td>{{p.result}}</td>
+              <td><img src={{p.image.url}}  alt="#"></td>
+          </tr>
+          {%endfor%}
+      </tbody>
+  </table>
+</body>
+</html>
